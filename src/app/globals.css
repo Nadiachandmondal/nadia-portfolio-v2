@@ -1,6 +1,10 @@
 
 @import "tailwindcss";
 
+/* ========================================
+   GLOBAL THEME
+======================================== */
+
 :root {
   --background: #08090d;
   --foreground: #f5f7fa;
@@ -14,6 +18,10 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
 }
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
 
 * {
   box-sizing: border-box;
@@ -36,22 +44,735 @@ body {
   color: var(--background);
 }
 
+/* ========================================
+   HERO SECTION - BACKGROUND GLOW
+======================================== */
+
 .hero-glow {
   position: absolute;
   width: 500px;
   height: 500px;
   border-radius: 50%;
+
   background: radial-gradient(
     circle,
     rgba(56, 217, 255, 0.16) 0%,
     transparent 70%
   );
+
   filter: blur(45px);
   pointer-events: none;
 }
+
+/* ========================================
+   ABOUT ME - PREMIUM NEON PORTRAIT
+======================================== */
+
+.about-neon-ring {
+  isolation: isolate;
+  background: #08090d;
+
+  box-shadow:
+    0 0 8px rgba(56, 217, 255, 0.55),
+    0 0 22px rgba(56, 217, 255, 0.25),
+    0 0 55px rgba(0, 140, 255, 0.16),
+    0 0 95px rgba(0, 140, 255, 0.07);
+
+  transition: box-shadow 0.4s ease;
+}
+
+/* Rotating Electric Border */
+
+.about-neon-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: 200%;
+  height: 200%;
+
+  transform-origin: center center;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 217, 255, 0.05) 80deg,
+    #008cff 130deg,
+    #38d9ff 165deg,
+    #ffffff 180deg,
+    #38d9ff 195deg,
+    #008cff 230deg,
+    transparent 280deg,
+    transparent 360deg
+  );
+
+  animation: aboutRectangleGlow 4.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes aboutRectangleGlow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Soft Portrait Glow */
+
+.about-photo {
+  animation: aboutPhotoAura 4s ease-in-out infinite alternate;
+}
+
+@keyframes aboutPhotoAura {
+  from {
+    filter: drop-shadow(
+      0 0 8px rgba(56, 217, 255, 0.08)
+    );
+  }
+
+  to {
+    filter: drop-shadow(
+      0 0 25px rgba(56, 217, 255, 0.22)
+    );
+  }
+}
+
+/* ========================================
+   SKILLS - ANIMATED NEON CARDS
+======================================== */
+
+.skill-neon-card {
+  isolation: isolate;
+  position: relative;
+
+  background: rgba(56, 217, 255, 0.15);
+
+  box-shadow:
+    0 0 12px rgba(56, 217, 255, 0.10),
+    0 0 35px rgba(0, 140, 255, 0.06);
+
+  animation: skillCardAura 4s ease-in-out infinite alternate;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* Keep Hovered Card Above Other Cards */
+
+.skill-neon-card:hover,
+.skill-neon-card:focus-within {
+  z-index: 20;
+
+  box-shadow:
+    0 0 12px rgba(56, 217, 255, 0.55),
+    0 0 30px rgba(56, 217, 255, 0.28),
+    0 0 65px rgba(0, 140, 255, 0.16);
+}
+
+/* Rotating Border Container */
+
+.skill-neon-border {
+  background: rgba(56, 217, 255, 0.08);
+}
+
+/* Moving Electric Light */
+
+.skill-neon-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: 200%;
+  height: 200%;
+
+  transform-origin: center center;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 217, 255, 0.08) 60deg,
+    #008cff 110deg,
+    #38d9ff 155deg,
+    #ffffff 180deg,
+    #38d9ff 205deg,
+    #008cff 250deg,
+    transparent 300deg,
+    transparent 360deg
+  );
+
+  animation: skillBorderRotate 5s linear infinite;
+  will-change: transform;
+}
+
+/* Border Rotation */
+
+@keyframes skillBorderRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Soft Breathing Card Glow */
+
+@keyframes skillCardAura {
+  from {
+    box-shadow:
+      0 0 10px rgba(56, 217, 255, 0.08),
+      0 0 25px rgba(0, 140, 255, 0.04);
+  }
+
+  to {
+    box-shadow:
+      0 0 18px rgba(56, 217, 255, 0.20),
+      0 0 42px rgba(0, 140, 255, 0.10);
+  }
+}
+
+/* ========================================
+   TECHNOLOGY LOGO HOVER PREVIEW
+======================================== */
+
+/* Technology Tag Container */
+
+.skill-tech-item {
+  position: relative;
+  z-index: 1;
+}
+
+.skill-tech-item:hover,
+.skill-tech-item:focus-within {
+  z-index: 100;
+}
+
+/* Technology Label */
+
+.skill-tech-label {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-tech-item:hover .skill-tech-label,
+.skill-tech-item:focus-within .skill-tech-label {
+  color: #38d9ff;
+
+  background: rgba(56, 217, 255, 0.10);
+
+  border-color: rgba(56, 217, 255, 0.65);
+
+  box-shadow:
+    0 0 10px rgba(56, 217, 255, 0.12);
+}
+
+/* Floating Logo Preview */
+
+.skill-logo-preview {
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate(-50%, 15px) scale(0.65);
+  transform-origin: bottom center;
+
+  box-shadow:
+    0 0 15px rgba(56, 217, 255, 0.25),
+    0 0 35px rgba(56, 217, 255, 0.12),
+    0 15px 40px rgba(0, 0, 0, 0.45);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Hover - Logo Card Zoom In */
+
+.skill-tech-item:hover .skill-logo-preview,
+.skill-tech-item:focus-within .skill-logo-preview {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Technology Logo Animation */
+
+.skill-logo-icon {
+  transform: scale(0.75) rotate(-12deg);
+
+  transition:
+    transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.skill-tech-item:hover .skill-logo-icon,
+.skill-tech-item:focus-within .skill-logo-icon {
+  transform: scale(1.12) rotate(0deg);
+}
+
+/* ========================================
+   ACCESSIBILITY - REDUCED MOTION
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  .about-neon-beam,
+  .about-photo,
+  .skill-neon-card,
+  .skill-neon-beam {
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .about-neon-ring,
+  .skill-neon-card,
+  .skill-tech-label,
+  .skill-logo-preview,
+  .skill-logo-icon {
+    transition: none !important;
+  }
+}
+
+
+/* ========================================
+   PROJECTS - PREMIUM NEON CARDS
+======================================== */
+
+.project-neon-card {
+  isolation: isolate;
+  background: rgba(56, 217, 255, 0.12);
+
+  box-shadow:
+    0 0 12px rgba(56, 217, 255, 0.08),
+    0 0 35px rgba(0, 140, 255, 0.04);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.project-neon-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 0 15px rgba(56, 217, 255, 0.4),
+    0 0 35px rgba(56, 217, 255, 0.18),
+    0 0 70px rgba(0, 140, 255, 0.10);
+}
+
+/* ========================================
+   ROTATING ELECTRIC BORDER
+======================================== */
+
+.project-neon-border {
+  background: rgba(56, 217, 255, 0.08);
+}
+
+.project-neon-beam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: 200%;
+  height: 200%;
+
+  transform-origin: center;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 217, 255, 0.05) 65deg,
+    #008cff 120deg,
+    #38d9ff 160deg,
+    #ffffff 180deg,
+    #38d9ff 200deg,
+    #008cff 245deg,
+    transparent 300deg,
+    transparent 360deg
+  );
+
+  animation: projectBorderRotate 6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes projectBorderRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ========================================
+   PROJECT PREVIEW GRID
+======================================== */
+
+.project-grid-bg {
+  background-image:
+    linear-gradient(
+      rgba(56, 217, 255, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(56, 217, 255, 0.055) 1px,
+      transparent 1px
+    );
+
+  background-size: 30px 30px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 15%,
+    transparent 78%
+  );
+}
+
+/* ========================================
+   ROTATING PROJECT ORBITS
+======================================== */
+
+.project-orbit {
+  animation: projectOrbitSpin 18s linear infinite;
+}
+
+.project-orbit-reverse {
+  animation: projectOrbitSpin 13s linear infinite reverse;
+}
+
+@keyframes projectOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   CENTER ICON ANIMATION
+======================================== */
+
+.project-main-icon {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+
+.project-neon-card:hover .project-main-icon {
+  transform: translateY(-7px) scale(1.08);
+
+  border-color: rgba(56, 217, 255, 0.75);
+
+  box-shadow:
+    0 0 20px rgba(56, 217, 255, 0.25),
+    0 0 65px rgba(56, 217, 255, 0.12);
+}
+
+/* ========================================
+   TECH STACK HOVER
+======================================== */
+
+.project-tech-tag {
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.project-tech-tag:hover {
+  color: #38d9ff;
+  border-color: rgba(56, 217, 255, 0.5);
+  background: rgba(56, 217, 255, 0.08);
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   PROJECT ACTION LINKS
+======================================== */
+
+.project-action {
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.project-action:hover {
+  color: #38d9ff;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-neon-beam,
+  .project-orbit,
+  .project-orbit-reverse {
+    animation: none !important;
+  }
+
+  .project-neon-card,
+  .project-main-icon,
+  .project-tech-tag,
+  .project-action {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   EDUCATION SECTION
+========================================== */
+
+.education-neon-card {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.education-neon-card:hover {
+  box-shadow:
+    0 0 35px rgba(56, 217, 255, 0.06),
+    inset 0 0 25px rgba(56, 217, 255, 0.015);
+  transform: translateY(-3px);
+}
+
+.education-grid-bg {
+  background-image:
+    linear-gradient(
+      rgba(56, 217, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(56, 217, 255, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 35px 35px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+.education-timeline-dot {
+  box-shadow:
+    0 0 0 5px rgba(56, 217, 255, 0.035),
+    0 0 20px rgba(56, 217, 255, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-neon-card {
+    transition: none;
+  }
+
+  .education-neon-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================================
+   EDUCATION — ROTATING CYAN NEON BORDER
+========================================== */
+
+.education-neon-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.education-neon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(56, 217, 255, 0.10);
+}
+
+.education-neon-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: rgba(56, 217, 255, 0.10);
+}
+
+.education-neon-beam {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(56, 217, 255, 0.10) 280deg,
+    rgba(56, 217, 255, 0.95) 315deg,
+    rgba(150, 240, 255, 1) 330deg,
+    transparent 355deg
+  );
+  animation: education-border-spin 5s linear infinite;
+}
+
+@keyframes education-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-neon-beam {
+    animation: none;
+  }
+
+  .education-neon-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
+.contact-neon-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.contact-neon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(56, 217, 255, 0.08);
+}
+
+.contact-neon-border {
+  background: rgba(56, 217, 255, 0.1);
+}
+
+.contact-neon-beam {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(56, 217, 255, 0.1) 280deg,
+    rgba(56, 217, 255, 0.95) 315deg,
+    rgba(150, 240, 255, 1) 330deg,
+    transparent 355deg
+  );
+  animation: contact-border-spin 5s linear infinite;
+}
+
+@keyframes contact-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-input {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contact-input:focus {
+  border-color: rgba(56, 217, 255, 0.65);
+  box-shadow: 0 0 20px rgba(56, 217, 255, 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-neon-beam {
+    animation: none;
+  }
+
+  .contact-neon-card:hover {
+    transform: none;
+  }
+}
+
+
+
+/* ========================================
+   COMING SOON PROJECT ANIMATIONS
+======================================== */
+
+@keyframes comingSoonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.coming-soon-float {
+  animation: comingSoonFloat 5s ease-in-out infinite;
+}
+
+@keyframes comingSoonScan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  85% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(480px);
+    opacity: 0;
+  }
+}
+
+.coming-soon-scan {
+  animation: comingSoonScan 7s linear infinite;
+}
+
+.coming-soon-title {
+  text-shadow: 0 0 35px rgba(56, 217, 255, 0.08);
+  transition: text-shadow 0.5s ease;
+}
+
+.project-card:hover .coming-soon-title {
+  text-shadow: 0 0 45px rgba(56, 217, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon-float,
+  .coming-soon-scan {
+    animation: none !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }

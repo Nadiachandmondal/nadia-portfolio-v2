@@ -3,9 +3,16 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+} from "lucide-react";
+
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+
 import HeroScene from "../three/HeroScene";
 
 gsap.registerPlugin(useGSAP);
@@ -82,6 +89,7 @@ export default function Hero() {
             autoAlpha: 1,
             scale: 1,
             duration: 0.8,
+            stagger: 0.15,
           },
           "-=0.5"
         )
@@ -100,6 +108,7 @@ export default function Hero() {
 
   return (
     <section
+      id="home"
       ref={container}
       className="
         relative isolate mx-auto
@@ -113,12 +122,12 @@ export default function Hero() {
         lg:px-12 lg:pb-12 lg:pt-12
       "
     >
-      {/* Desktop 3D Globe */}
+      {/* DESKTOP 3D GLOBE */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         <HeroScene />
       </div>
 
-      {/* Developer Label */}
+      {/* DEVELOPER LABEL */}
       <div className="hero-label relative z-10 mb-6 flex items-center gap-3 lg:mb-8">
         <span className="h-2 w-2 shrink-0 rounded-full bg-[#38d9ff]" />
 
@@ -127,7 +136,7 @@ export default function Hero() {
         </p>
       </div>
 
-      {/* Animated Heading */}
+      {/* ANIMATED HEADING */}
       <h1
         className="
           relative z-10
@@ -156,7 +165,7 @@ export default function Hero() {
         </span>
       </h1>
 
-      {/* Mobile / Tablet Globe */}
+      {/* MOBILE / TABLET GLOBE */}
       <div
         className="
           relative z-0 mt-3
@@ -168,7 +177,7 @@ export default function Hero() {
         <HeroScene />
       </div>
 
-      {/* Description and CTA */}
+      {/* DESCRIPTION AND CTA BUTTONS */}
       <div
         className="
           relative z-10 mt-4
@@ -185,29 +194,69 @@ export default function Hero() {
           digital experiences.
         </p>
 
-        <Link
-          href="/projects"
-          className="
-            hero-button group
-            flex w-fit shrink-0
-            items-center gap-3
-            rounded-full bg-[#38d9ff]
-            px-7 py-4
-            font-semibold text-black
-            transition-transform duration-300
-            hover:scale-105
-          "
-        >
-          Explore My Work
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          {/* EXPLORE MY WORK */}
+          <Link
+            href="/#projects"
+            className="
+              hero-button group
+              inline-flex w-fit shrink-0
+              items-center justify-center gap-3
+              rounded-full bg-[#38d9ff]
+              px-6 py-4
+              text-sm font-semibold text-black
+              transition-all duration-300
+              hover:scale-105
+              hover:shadow-[0_0_30px_rgba(56,217,255,0.3)]
+            "
+          >
+            Explore My Work
 
-          <ArrowUpRight
-            size={19}
-            className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-          />
-        </Link>
+            <ArrowUpRight
+              size={19}
+              className="
+                transition-transform duration-300
+                group-hover:-translate-y-1
+                group-hover:translate-x-1
+              "
+            />
+          </Link>
+
+          {/* DOWNLOAD RESUME */}
+          <a
+            href="/Nadia_Chand_Mondal_Resume.pdf"
+            download="Nadia_Chand_Mondal_Resume.pdf"
+            className="
+              hero-button group
+              inline-flex w-fit shrink-0
+              items-center justify-center gap-3
+              rounded-full
+              border border-white/20
+              bg-white/[0.04]
+              px-6 py-4
+              text-sm font-semibold text-white
+              transition-all duration-300
+              hover:scale-105
+              hover:border-[#38d9ff]/60
+              hover:bg-[#38d9ff]/10
+              hover:text-[#38d9ff]
+              hover:shadow-[0_0_30px_rgba(56,217,255,0.12)]
+            "
+          >
+            Download Resume
+
+            <Download
+              size={18}
+              className="
+                transition-transform duration-300
+                group-hover:translate-y-1
+              "
+            />
+          </a>
+        </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* SCROLL INDICATOR */}
       <div
         className="
           hero-scroll relative z-10
